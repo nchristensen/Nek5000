@@ -642,14 +642,15 @@ C     Compute dealiased form:  J^T Bf *JC .grad Ju w/ correct Jacobians
 C
       include 'SIZE'
       include 'TOTAL'
+      include 'SCRCV'
 
       real bdu(1),u(1),cx(1),cy(1),cz(1)
       logical ifuf,ifcf            ! u and/or c already on fine mesh?
 
-      parameter (lxy=lx1*ly1*lz1,ltd=lxd*lyd*lzd)
-      common /scrcv/ fx(ltd),fy(ltd),fz(ltd)
-     $             , ur(ltd),us(ltd),ut(ltd)
-     $             , tr(ltd,3),uf(ltd)
+c      parameter (lxy=lx1*ly1*lz1,ltd=lxd*lyd*lzd)
+c      common /scrcv/ fx(ltd),fy(ltd),fz(ltd)
+c     $             , ur(ltd),us(ltd),ut(ltd)
+c     $             , tr(ltd,3),uf(ltd)
 
       integer e
 

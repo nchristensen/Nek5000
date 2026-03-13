@@ -1,0 +1,38 @@
+C     SCRCV - Shared Scratch Workspace (10 * ltd words)
+C     This file uses a scrcv prefix to prevent name collisions.
+
+      parameter (lxy=lx1*ly1*lz1,ltd=lxd*lyd*lzd)
+
+      REAL*8 scrcv1(ltd), scrcv2(ltd), scrcv3(ltd), scrcv4(ltd)
+      REAL*8 scrcv5(ltd), scrcv6(ltd), scrcv7(ltd), scrcv8(ltd)
+      REAL*8 scrcv9(ltd), scrcv10(ltd)
+
+C     The physical memory allocation (guaranteed contiguous)
+      COMMON /scrcv/ scrcv1, scrcv2, scrcv3, scrcv4, scrcv5,
+     $               scrcv6, scrcv7, scrcv8, scrcv9, scrcv10
+
+C    Apparently these variables are pretty generically named. May
+C    Need to move the equivalence statements into the subroutines
+C    That use these. 
+
+C     --- ALIASES FOR Perturb.f ---
+      REAL*8 fx(ltd), fy(ltd), fz(ltd)
+      REAL*8 uf1(ltd),uf2(ltd),uf3(ltd),uf4(ltd),uf5(ltd),uf6(ltd)
+      EQUIVALENCE (scrcv1(1), fx(1)), (scrcv2(1), fy(1)),
+     $            (scrcv3(1), fz(1)), (scrcv4(1), uf1(1)),
+     $            (scrcv5(1), uf2(1)),(scrcv6(1), uf3(1)),
+     $            (scrcv7(1), uf4(1)),(scrcv8(1), uf5(1)),
+     $            (scrcv9(1), uf6(1))
+
+C     --- ALIASES FOR convect_new / set_convect_new ---
+      REAL*8 ur(ltd), us(ltd), ut(ltd), tr(ltd,3), uf(ltd)
+      EQUIVALENCE (scrcv4(1), ur(1)), (scrcv5(1), us(1)),
+     $            (scrcv6(1), ut(1)), (scrcv7(1), tr(1,1)),
+     $            (scrcv10(1), uf(1))
+
+C     --- ALIASES FOR convect_cons ---
+      REAL*8 cf(ltd), cu(ltd), cr(ltd), cs(ltd), ct(ltd)
+C     uf(ltd) is already aliased to scrcv10 above
+      EQUIVALENCE (scrcv1(1), cf(1)), (scrcv2(1), cu(1)),
+     $            (scrcv3(1), cr(1)), (scrcv4(1), cs(1)),
+     $            (scrcv5(1), ct(1))
