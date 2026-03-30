@@ -11,6 +11,13 @@ set -a
 #FC="mpif77"
 #CC="mpicc"
 
+#FFLAGS="-I/software/mpich-3.2.1-gcc7.2.0/include"
+#FFLAGS=""
+#CFLAGS=""
+#CFLAGS="-I/software/mpich-3.2.1-gcc7.2.0/include"
+FFLAGS="-I/software/openmpi-4.0.1/include -I/usr/include/x86_64-linux-gnu -mcmodel=large"
+CFLAGS="-I/software/openmpi-4.0.1/include -I/usr/include/x86_64-linux-gnu -mcmodel=large"
+
 # Linker
 #LD="$FC"
 
