@@ -14,8 +14,8 @@ C      The physical memory allocation (guaranteed contiguous)
      $               scrcv6, scrcv7, scrcv8, scrcv9
 
 
-     ! Maybe move the equivalence statements to to subroutines
-     ! that use them?
+C     Maybe move the equivalence statements to to subroutines
+C     that use them?
 
 C      --- ALIASES FOR Perturb.f ---
       REAL*8 fx(ltd), fy(ltd), fz(ltd)
