@@ -18,23 +18,22 @@ C     Maybe move the equivalence statements to to subroutines
 C     that use them?
 
 C      --- ALIASES FOR Perturb.f ---
-      REAL*8 fx(ltd), fy(ltd), fz(ltd)
-      REAL*8 uf1(ltd),uf2(ltd),uf3(ltd),uf4(ltd),uf5(ltd),uf6(ltd)
-      EQUIVALENCE (scrcv1(1), fx(1)), (scrcv2(1), fy(1)),
-     $            (scrcv3(1), fz(1)), (scrcv4(1), uf1(1)),
-     $            (scrcv5(1), uf2(1)),(scrcv6(1), uf3(1)),
-     $            (scrcv7(1), uf4(1)),(scrcv8(1), uf5(1)),
-     $            (scrcv9(1), uf6(1))
+      REAL*8 s_fx(ltd), s_fy(ltd), s_fz(ltd)
+      REAL*8 s_uf1(ltd),s_uf2(ltd),s_uf3(ltd),s_uf4(ltd),s_uf5(ltd),s_uf6(ltd)
+      EQUIVALENCE (scrcv1(1), s_fx(1)), (scrcv2(1), s_fy(1)),
+     $            (scrcv3(1), s_fz(1)), (scrcv4(1), s_uf1(1)),
+     $            (scrcv5(1), s_uf2(1)),(scrcv6(1), s_uf3(1)),
+     $            (scrcv7(1), s_uf4(1)),(scrcv8(1), s_uf5(1)),
+     $            (scrcv9(1), s_uf6(1))
 
 C      --- ALIASES FOR convect_new / set_convect_new ---
-      REAL*8 ur(ltd), us(ltd), ut(ltd), tr(ltd,3), uf(ltd)
-      EQUIVALENCE (scrcv4(1), ur(1)), (scrcv5(1), us(1)),
-     $            (scrcv6(1), ut(1)), (scrcv7(1), tr(1,1)),
-     $            (scrcv9(1), uf(1))
+      REAL*8 s_ur(ltd), s_us(ltd), s_ut(ltd), s_tr(ltd,3), s_uf(ltd)
+      EQUIVALENCE (scrcv4(1), s_ur(1)), (scrcv5(1), s_us(1)),
+     $            (scrcv6(1), s_ut(1)), (scrcv7(1), s_tr(1,1)),
+     $            (scrcv9(1), s_uf(1))
 
 C      --- ALIASES FOR convect_cons ---
-      REAL*8 cf(ltd), cu(ltd), cr(ltd), cs(ltd), ct(ltd)
-C      uf(ltd) is now aliased to scrcv9
-      EQUIVALENCE (scrcv1(1), cf(1)), (scrcv2(1), cu(1)),
-     $            (scrcv3(1), cr(1)), (scrcv4(1), cs(1)),
-     $            (scrcv5(1), ct(1))
+      REAL*8 s_cf(ltd), s_cu(ltd), s_cr(ltd), s_cs(ltd), s_ct(ltd)
+      EQUIVALENCE (scrcv1(1), s_cf(1)), (scrcv2(1), s_cu(1)),
+     $            (scrcv3(1), s_cr(1)), (scrcv4(1), s_cs(1)),
+     $            (scrcv5(1), s_ct(1))

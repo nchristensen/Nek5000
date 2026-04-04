@@ -647,6 +647,15 @@ C
       real bdu(1),u(1),cx(1),cy(1),cz(1)
       logical ifuf,ifcf            ! u and/or c already on fine mesh?
 
+      REAL*8 fx(ltd), fy(ltd), fz(ltd)
+      EQUIVALENCE (s_fx(1), fx(1)), (s_fy(1), fy(1)),
+     $            (s_fz(1), fz(1))
+
+      REAL*8 ur(ltd), us(ltd), ut(ltd), tr(ltd,3), uf(ltd)
+      EQUIVALENCE (s_ur(1), ur(1)), (s_us(1), us(1)),
+     $            (s_ut(1), ut(1)), (s_tr(1), tr(1,1)),
+     $            (s_uf(1), uf(1))
+
 c      parameter (lxy=lx1*ly1*lz1,ltd=lxd*lyd*lzd)
 c      common /scrcv/ fx(ltd),fy(ltd),fz(ltd)
 c     $             , ur(ltd),us(ltd),ut(ltd)
